@@ -1,5 +1,5 @@
 import Die from "./components/Die"
-import React from "react"
+import { useState, useRef } from "react"
 import { nanoid } from "nanoid"
 import Confetti from "react-confetti"
 
@@ -7,8 +7,16 @@ const NUMDICE = 10
         
 export default function App() {
     
-    const [dice,setDice] = React.useState(generateAllNewDice(NUMDICE))
-        
+    const [dice,setDice] = useState(generateAllNewDice(NUMDICE))
+    const newGameButtonRef = useRef(null);
+
+    const gameWon = dice.every(die => die.locked) &&
+        dice.every(die => die.num === dice[0].num)
+
+    if(gameWon && newGameButtonRef.current) {
+        newGameButtonRef.current.focus()
+    }
+    
     function generateAllNewDice(len) {
         if(!Number.isInteger(len) || len <= 0) return []
         const dice = [];
@@ -30,10 +38,11 @@ export default function App() {
         )))
     }
 
+    function newGame() {
+        setDice(generateAllNewDice(NUMDICE))
+    }
+
     function reroll() {
-        if(gameWon) {
-            setDice(generateAllNewDice(NUMDICE))
-        }
         setDice((prev) => (prev.map((e) => ({
                 ...e,
                 num: e.locked ? e.num : Math.ceil(Math.random() * 6)
@@ -47,16 +56,16 @@ export default function App() {
             }}
         />))
 
-    const gameWon = dice.every(die => die.locked) &&
-        dice.every(die => die.num === dice[0].num)
-
     return <main>
             <h1 className="title">Tenzies</h1>
-            <p className="instructions">{gameWon ? "Roll until all dice are the same. Click each die to freeze it at its current value between rolls." : "You Won!"}</p>
+            <div aria-live="polite" className="sr-only">
+                {gameWon && <p>Congratulations! You won! Press "New Game" to start again.</p>}
+            </div>
+            <p className="instructions">{gameWon ? "You Won!" : "Roll until all dice are the same. Click each die to freeze it at its current value between rolls."}</p>
                 <section className="dice-container">
                     {display}
                 </section>
-                <button className="reroll-btn" onClick={reroll}>{gameWon ? "New Game" : "Roll"}</button>
+                <button className="reroll-btn" onClick={gameWon?newGame:reroll} ref={newGameButtonRef}>{gameWon ? "New Game" : "Roll"}</button>
                 {gameWon && <Confetti />}
             </main>
 }
