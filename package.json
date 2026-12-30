@@ -9,7 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "nanoid": "^6.0.2",
     "react": "latest",
+    "react-confetti": "^6.4.0",
     "react-dom": "latest",
     "vite": "latest"
   },
