@@ -1,0 +1,18 @@
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "noEmit":true,
+    "allowImportingTsExtensions": true,
+    "target": "es2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ]
+  }
+}
