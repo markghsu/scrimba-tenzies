@@ -1,8 +1,12 @@
 import type { JSX } from "react"
 
-interface DieProps {
+export interface DieData {
+    id: string
     num: number
     locked: boolean
+}
+
+interface DieProps extends Omit<DieData, "id"> {
     toggleDie: () => void
 }
 
